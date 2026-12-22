@@ -1,11 +1,11 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "releasedAt": "2026-12-23T01:35:00+08:00",
-  "apkUrl": "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.0/ReadRichards-v1.0.0.apk",
-  "apkSizeBytes": 7712552,
-  "sha256": "719303b29c13a28173dafdea1bb87e8115966fef126bf5191555a0673bf080f3",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "releasedAt": "2026-12-23T07:06:00+08:00",
+  "apkUrl": "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.1/ReadRichards-v1.0.1.apk",
+  "apkSizeBytes": 7794476,
+  "sha256": "60745d4bd4d2ac73c6124c5916645a7d1c559a70a93ee3f54d1a77be8b610ff9",
   "minAndroidSdk": 26,
-  "releaseNotes": "Initial public release: Manga (RTL), Manhwa (long-strip), Western Comics (LTR), and Books (EPUB/HTML) plus local .cbz/.epub/.pdf support, Light/Sepia/Dark/AMOLED themes with extra-dim tint, Grab Panel native-res cropper, Save a Line 9:16 quote cards for books, scoped ambient soundscapes, and SHA-256 verified in-app updates.",
+  "releaseNotes": "v1.0.1 patch: On-screen word highlighting for Save a Line in books (tap/drag exact words + nudge chips), instant 0ms category switching with strict category filtering, progressive source streaming, limitless infinite scroll, Genre/Release Year/Sort filter sheet, instant Book Overview with lazy chapter TOC loading, fixed Community Catalog cover images with shared headers, Internet Archive IIIF v3/v2 comics streaming with 40-page issue splitting, and clear page loading/error retry cards.",
   "mandatory": false
 }
