@@ -4,12 +4,12 @@
   const FALLBACK_MANIFEST = {
     versionCode: 2,
     versionName: "1.0.1",
-    releasedAt: "2026-12-23T07:06:00+08:00",
+    releasedAt: "2026-12-23T07:20:00+08:00",
     apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.1/ReadRichards-v1.0.1.apk",
     apkSizeBytes: 7794476,
-    sha256: "60745d4bd4d2ac73c6124c5916645a7d1c559a70a93ee3f54d1a77be8b610ff9",
+    sha256: "b199aa478126acb2f3a31e2af9a212f1ab8b12e8ba2818d5367f5a3960b7e775",
     minAndroidSdk: 26,
-    releaseNotes: "v1.0.1 patch: On-screen word highlighting for Save a Line in books (tap/drag exact words + nudge chips), instant 0ms category switching with strict category filtering, progressive source streaming, limitless infinite scroll, Genre/Release Year/Sort filter sheet, instant Book Overview with lazy chapter TOC loading, fixed Community Catalog cover images with shared headers, Internet Archive IIIF v3/v2 comics streaming with 40-page issue splitting, and clear page loading/error retry cards.",
+    releaseNotes: "v1.0.1 patch: Added MangaFire (EN) as primary Manga & Manhwa source with live VRF signing via headless WebView JS evaluator (keeping MangaDex as secondary official API), exact on-screen word highlighting for Save a Line in books, instant 0ms category switching with strict category filtering, progressive streaming, limitless infinite scroll, Genre/Release Year/Sort filter sheet, instant Book Overview with lazy chapter TOC loading, fixed Community Catalog cover images with shared headers, Internet Archive IIIF v3/v2 comics streaming with 40-page issue splitting, and clear page loading/error retry cards.",
     mandatory: false
   };
 

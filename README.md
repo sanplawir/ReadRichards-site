@@ -14,8 +14,8 @@ The ReadRichards application source code is maintained separately in a private r
 
 - **Size:** `7,794,476` bytes (`7.43 MB`)
 - **Min Android:** 8.0+ (API 26)
-- **Released:** `2026-12-23T07:06:00+08:00`
-- **SHA-256:** `60745d4bd4d2ac73c6124c5916645a7d1c559a70a93ee3f54d1a77be8b610ff9`
+- **Released:** `2026-12-23T07:20:00+08:00`
+- **SHA-256:** `b199aa478126acb2f3a31e2af9a212f1ab8b12e8ba2818d5367f5a3960b7e775`
 
 ## Verifying a Download
 
