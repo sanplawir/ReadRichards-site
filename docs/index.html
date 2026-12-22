@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReadRichards — Native Android Reader for Manga, Manhwa, Comics &amp; Books</title>
+  <meta name="description" content="Download the signed ReadRichards Android APK (8.0+). One native reader for manga (RTL), manhwa (long-strip), western comics (LTR), EPUB books, and local .cbz/.epub/.pdf files with SHA-256 verified updates.">
+  <meta name="theme-color" content="#0F4FC2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F4FC2'/%3E%3Cpath d='M7 8h10v16H7zM19 8h6v7h-6zM19 17h6v7h-6z' fill='%23F4F6F3'/%3E%3Ccircle cx='22' cy='11.5' r='1.75' fill='%23D63B1A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="ReadRichards home">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#0F4FC2"/>
+          <rect x="6.5" y="7" width="10.5" height="18" fill="#F4F6F3"/>
+          <rect x="19" y="7" width="6.5" height="8" fill="#F4F6F3"/>
+          <rect x="19" y="17" width="6.5" height="8" fill="#F4F6F3"/>
+          <rect x="8.5" y="10" width="6.5" height="1.8" fill="#0F1218"/>
+          <rect x="8.5" y="13.5" width="4.5" height="1.8" fill="#0F1218"/>
+          <circle cx="22.25" cy="11" r="1.75" fill="#D63B1A"/>
+        </svg>
+        <span class="brand-name">ReadRichards</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="#reader-proof">Reader</a>
+        <a href="#themes">Themes</a>
+        <a href="#grab-panel">Grab Panel</a>
+        <a href="#ambient">Soundscapes</a>
+        <a href="#sources">Privacy</a>
+        <a href="#install">Install</a>
+      </nav>
+
+      <a class="btn btn-cobalt btn-compact header-cta" id="headerDownloadCta" href="https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.0/ReadRichards-v1.0.0.apk">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+        </svg>
+        <span>Get APK</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Proof Spread -->
+    <section class="hero-band" id="reader-proof">
+      <div class="drafting-ruler-left" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <h1>One Android reader for manga, manhwa, comics, and books.</h1>
+          <p class="hero-lead">
+            Built natively with Kotlin and Jetpack Compose for Android 8.0+. Read right-to-left manga, vertical long-strip manhwa, left-to-right comics, reflowed EPUB books, and local <code>.cbz</code>, <code>.epub</code>, and <code>.pdf</code> files inside one fast drafting-clean workspace.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-cobalt btn-lg" id="heroDownloadCta" href="https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.0/ReadRichards-v1.0.0.apk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+              </svg>
+              <span id="heroDownloadLabel">Download APK · v1.0.0</span>
+            </a>
+            <a class="btn btn-outline btn-lg" href="#install">
+              Install &amp; verify guide
+            </a>
+          </div>
+
+          <div class="release-ledger" aria-label="Latest release metadata">
+            <div class="release-facts">
+              <div class="fact-cell">
+                <span class="fact-label">Version</span>
+                <span class="fact-value mono tabular" id="metaVersion">v1.0.0</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">Requires</span>
+                <span class="fact-value mono tabular" id="metaSdk">Android 8.0+</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">APK size</span>
+                <span class="fact-value mono tabular" id="metaSize">7.36 MB</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">Released</span>
+                <span class="fact-value mono tabular" id="metaDate">2026-12-23</span>
+              </div>
+            </div>
+
+            <div class="checksum-bar">
+              <span class="checksum-tag">SHA-256</span>
+              <code class="checksum-value mono" id="checksumDisplay" title="719303b29c13a28173dafdea1bb87e8115966fef126bf5191555a0673bf080f3">719303b29c13a281…a0673bf080f3</code>
+              <button class="checksum-copy" id="copyShaBtn" type="button" aria-label="Copy SHA-256 checksum">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11"/>
+                  <path d="M5 15H4V4h11v1"/>
+                </svg>
+                <span id="copyShaLabel">Copy</span>
+              </button>
+            </div>
+
+            <div class="manifest-links">
+              <span class="manifest-status" id="manifestStatus">Reading live <code>version.json</code> manifest…</span>
+              <a class="inline-link" href="version.json">Inspect version.json</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Proof Plate: Reader Mode Switcher -->
+        <div class="proof-plate" aria-label="Interactive reader mode preview">
+          <div class="plate-reg-tl" aria-hidden="true"></div>
+          <div class="plate-reg-tr" aria-hidden="true"></div>
+          <div class="plate-reg-bl" aria-hidden="true"></div>
+          <div class="plate-reg-br" aria-hidden="true"></div>
+
+          <div class="plate-toolbar">
+            <div class="mode-tabs" role="tablist" aria-label="Reader format modes">
+              <button class="mode-tab is-active" role="tab" type="button" id="tab-manga" aria-selected="true" aria-controls="readerStage" data-mode="manga">Manga RTL</button>
+              <button class="mode-tab" role="tab" type="button" id="tab-manhwa" aria-selected="false" aria-controls="readerStage" data-mode="manhwa">Manhwa Strip</button>
+              <button class="mode-tab" role="tab" type="button" id="tab-comic" aria-selected="false" aria-controls="readerStage" data-mode="comic">Comic LTR</button>
+              <button class="mode-tab" role="tab" type="button" id="tab-book" aria-selected="false" aria-controls="readerStage" data-mode="book">Book EPUB</button>
+            </div>
+            <span class="mode-dir mono" id="readerDirectionBadge" aria-live="polite">← RTL</span>
+          </div>
+
+          <div class="reader-stage" id="readerStage" role="tabpanel" aria-labelledby="tab-manga">
+            <!-- Rendered by app.js cleanly for instant switching -->
+          </div>
+
+          <div class="plate-footer">
+            <div class="page-stepper">
+              <button class="step-btn" id="readerPrevBtn" type="button" aria-label="Previous spread">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                <span id="prevBtnLabel">Prev</span>
+              </button>
+              <span class="step-readout mono tabular" id="readerPageLabel">Page 1 / 3</span>
+              <button class="step-btn" id="readerNextBtn" type="button" aria-label="Next spread">
+                <span id="nextBtnLabel">Next</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <span class="plate-caption">Interactive proof preview</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Reading Surface Studio -->
+    <section class="band band-mat" id="themes">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Dial in light for noon commutes or true AMOLED dark rooms.</h2>
+          <p>Switch between four reading themes, trim hardware screen luminance, and drop an extra-dim amber tint overlay below your phone's minimum brightness.</p>
+        </div>
+
+        <div class="studio-layout">
+          <div class="studio-controls" aria-label="Reader theme and brightness controls">
+            <div class="control-block">
+              <span class="control-label">Theme surface</span>
+              <div class="theme-swatches" role="group" aria-label="Choose reading theme">
+                <button class="theme-swatch is-active" type="button" data-theme="light" aria-pressed="true">
+                  <span class="swatch-chip swatch-light" aria-hidden="true"></span>
+                  <span>Light</span>
+                </button>
+                <button class="theme-swatch" type="button" data-theme="sepia" aria-pressed="false">
+                  <span class="swatch-chip swatch-sepia" aria-hidden="true"></span>
+                  <span>Warm Sepia</span>
+                </button>
+                <button class="theme-swatch" type="button" data-theme="dark" aria-pressed="false">
+                  <span class="swatch-chip swatch-dark" aria-hidden="true"></span>
+                  <span>Dark Slate</span>
+                </button>
+                <button class="theme-swatch" type="button" data-theme="amoled" aria-pressed="false">
+                  <span class="swatch-chip swatch-amoled" aria-hidden="true"></span>
+                  <span>AMOLED Black</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="slider-header">
+                <label class="control-label" for="brightnessRange">Hardware brightness</label>
+                <span class="mono tabular slider-value" id="brightnessValue">100%</span>
+              </div>
+              <input class="draft-slider" id="brightnessRange" type="range" min="18" max="100" value="100" step="1">
+            </div>
+
+            <div class="control-block">
+              <div class="slider-header">
+                <label class="control-label" for="extraDimRange">Extra-dim night tint</label>
+                <span class="mono tabular slider-value" id="extraDimValue">0%</span>
+              </div>
+              <input class="draft-slider slider-vermilion" id="extraDimRange" type="range" min="0" max="65" value="0" step="1">
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Book font stack</span>
+              <div class="segmented-row" role="group" aria-label="Book preview typography">
+                <button class="seg-btn is-active" type="button" data-book-font="serif" aria-pressed="true">Serif</button>
+                <button class="seg-btn" type="button" data-book-font="sans" aria-pressed="false">Sans</button>
+                <button class="seg-btn" type="button" data-book-font="mono" aria-pressed="false">Mono</button>
+              </div>
+            </div>
+
+            <div class="control-note">
+              <button class="text-reset-btn" id="resetStudioBtn" type="button">Reset to daylight defaults</button>
+            </div>
+          </div>
+
+          <div class="studio-viewport theme-light" id="studioViewport" aria-label="Live theme and luminance preview">
+            <div class="dim-overlay" id="dimOverlay" aria-hidden="true"></div>
+            <div class="tint-overlay" id="tintOverlay" aria-hidden="true"></div>
+
+            <div class="studio-sheet">
+              <div class="studio-pane studio-pane-book">
+                <div class="studio-pane-meta mono">
+                  <span>EPUB · Chapter IV</span>
+                  <span id="studioThemeLabel">LIGHT</span>
+                </div>
+                <p class="studio-excerpt font-serif" id="studioExcerpt">
+                  The sea is everything. It covers seven tenths of the terrestrial globe. Its breath is pure and healthy. It is an immense desert, where man is never lonely, for he feels life stirring on all sides.
+                </p>
+                <p class="studio-attribution">Public-domain sample — Jules Verne, <em>Twenty Thousand Leagues Under the Seas</em></p>
+              </div>
+
+              <div class="studio-pane studio-pane-comic">
+                <div class="studio-pane-meta mono">
+                  <span>PAGE 14 · PANEL 03</span>
+                  <span id="studioLumaLabel">100% / 0% tint</span>
+                </div>
+                <svg class="studio-panel-art" viewBox="0 0 360 210" role="img" aria-label="Geometric observatory comic panel responding to selected theme">
+                  <defs>
+                    <pattern id="studioDots" width="8" height="8" patternUnits="userSpaceOnUse">
+                      <circle cx="4" cy="4" r="1.4" fill="currentColor" opacity="0.22"/>
+                    </pattern>
+                  </defs>
+                  <rect width="360" height="210" class="art-sky"/>
+                  <rect width="360" height="120" fill="url(#studioDots)" class="art-ink"/>
+                  <circle cx="268" cy="64" r="30" class="art-accent"/>
+                  <line x1="0" y1="142" x2="360" y2="142" stroke="currentColor" stroke-width="2" class="art-ink"/>
+                  <polygon points="56,142 132,70 132,142" class="art-ink" opacity="0.9"/>
+                  <rect x="132" y="96" width="54" height="46" class="art-ink"/>
+                  <path d="M132 96a27 27 0 0 1 54 0Z" class="art-ink"/>
+                  <line x1="176" y1="78" x2="226" y2="48" stroke="currentColor" stroke-width="4" stroke-linecap="square" class="art-ink"/>
+                  <rect x="18" y="156" width="324" height="36" class="art-box" stroke="currentColor" stroke-width="1.6"/>
+                  <text x="32" y="179" class="art-caption" font-size="11.5" font-weight="600" letter-spacing="0.06em">OBSERVATION DECK · 04:12 LOCAL TIME</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Grab Panel & Save a Line -->
+    <section class="band band-paper" id="grab-panel">
+      <div class="shell">
+        <div class="capture-mode-bar">
+          <div class="segmented-row" role="tablist" aria-label="Capture tools for comics and books">
+            <button class="seg-btn is-active" id="capTabPanel" role="tab" type="button" aria-selected="true" aria-controls="capturePanelPane" data-capture-mode="panel">Grab Panel (Comics)</button>
+            <button class="seg-btn" id="capTabLine" role="tab" type="button" aria-selected="false" aria-controls="captureLinePane" data-capture-mode="line">Save a Line (Books)</button>
+          </div>
+          <span class="mono capture-dest">Pictures/ReadRichards/</span>
+        </div>
+
+        <div class="grab-grid" id="capturePanelPane" role="tabpanel" aria-labelledby="capTabPanel">
+          <div class="grab-board-wrap">
+            <div class="grab-board" id="grabBoard" aria-label="Interactive comic panel cropper board">
+              <svg class="grab-source-svg" id="grabSourceSvg" width="480" height="560" viewBox="0 0 480 560" role="img" aria-label="Three-tier geometric comic proof page for interactive panel cropping">
+                <defs>
+                  <pattern id="halftoneSky" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <circle cx="5" cy="5" r="2" fill="#0F4FC2" opacity="0.22"/>
+                  </pattern>
+                  <pattern id="halftoneInk" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="3.5" cy="3.5" r="1.4" fill="#0F1218" opacity="0.25"/>
+                  </pattern>
+                  <pattern id="diagHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#0F1218" stroke-width="1.4" opacity="0.24"/>
+                  </pattern>
+                </defs>
+                <rect width="480" height="560" fill="#FFFFFF"/>
+                <!-- Tier 1: Wide Splash -->
+                <g>
+                  <rect x="20" y="20" width="440" height="196" fill="#EBF2FC" stroke="#0F1218" stroke-width="3"/>
+                  <rect x="20" y="20" width="440" height="122" fill="url(#halftoneSky)"/>
+                  <circle cx="352" cy="88" r="46" fill="#D63B1A"/>
+                  <circle cx="352" cy="88" r="62" fill="none" stroke="#0F1218" stroke-width="1.5" stroke-dasharray="5 5"/>
+                  <line x1="20" y1="158" x2="460" y2="158" stroke="#0F1218" stroke-width="2.5"/>
+                  <rect x="46" y="102" width="42" height="56" fill="#0F1218"/>
+                  <rect x="96" y="72" width="54" height="86" fill="#0F1218"/>
+                  <rect x="160" y="114" width="38" height="44" fill="#0F1218"/>
+                  <rect x="206" y="88" width="60" height="70" fill="#0F1218"/>
+                  <rect x="108" y="86" width="10" height="10" fill="#F4F6F3"/>
+                  <rect x="128" y="86" width="10" height="10" fill="#F4F6F3"/>
+                  <rect x="108" y="106" width="10" height="10" fill="#F4F6F3"/>
+                  <rect x="128" y="106" width="10" height="10" fill="#F4F6F3"/>
+                  <rect x="36" y="36" width="224" height="30" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
+                  <text x="50" y="55" fill="#0F1218" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="800" font-size="11" letter-spacing="0.04em">STATION NINE · SECTOR B</text>
+                </g>
+                <!-- Tier 2: Split Action Beats -->
+                <g>
+                  <rect x="20" y="232" width="212" height="156" fill="#F4F6F3" stroke="#0F1218" stroke-width="3"/>
+                  <rect x="20" y="232" width="212" height="156" fill="url(#diagHatch)"/>
+                  <g stroke="#0F4FC2" stroke-width="2.5">
+                    <line x1="126" y1="310" x2="26" y2="238"/>
+                    <line x1="126" y1="310" x2="26" y2="306"/>
+                    <line x1="126" y1="310" x2="26" y2="380"/>
+                    <line x1="126" y1="310" x2="226" y2="238"/>
+                    <line x1="126" y1="310" x2="226" y2="314"/>
+                    <line x1="126" y1="310" x2="226" y2="380"/>
+                  </g>
+                  <polygon points="94,310 126,272 158,310 126,348" fill="#0F1218"/>
+                  <polygon points="108,310 126,290 144,310 126,330" fill="#F4F6F3"/>
+                  <circle cx="126" cy="310" r="8" fill="#D63B1A"/>
+                  <rect x="34" y="348" width="84" height="24" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
+                  <text x="44" y="364" fill="#0F1218" font-family="Azeret Mono, monospace" font-weight="600" font-size="10">SIGNAL LOCK</text>
+                </g>
+                <g>
+                  <rect x="248" y="232" width="212" height="156" fill="#0F4FC2" stroke="#0F1218" stroke-width="3"/>
+                  <rect x="248" y="232" width="212" height="156" fill="url(#halftoneInk)"/>
+                  <path d="M276 340 L330 268 L384 316 L432 256" fill="none" stroke="#F4F6F3" stroke-width="6" stroke-linecap="square"/>
+                  <circle cx="330" cy="268" r="7" fill="#D63B1A" stroke="#F4F6F3" stroke-width="2.5"/>
+                  <circle cx="432" cy="256" r="7" fill="#D63B1A" stroke="#F4F6F3" stroke-width="2.5"/>
+                  <rect x="264" y="346" width="150" height="26" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
+                  <text x="275" y="363" fill="#0F1218" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="11.5">“READ IT CLEAR.”</text>
+                </g>
+                <!-- Tier 3: Wide Close -->
+                <g>
+                  <rect x="20" y="404" width="440" height="136" fill="#0F1218" stroke="#0F1218" stroke-width="3"/>
+                  <line x1="20" y1="472" x2="460" y2="472" stroke="#7EB5E6" stroke-width="1.5" stroke-dasharray="6 4"/>
+                  <rect x="44" y="428" width="128" height="88" fill="#0F4FC2"/>
+                  <rect x="190" y="428" width="128" height="88" fill="#F4F6F3"/>
+                  <rect x="336" y="428" width="100" height="88" fill="#D63B1A"/>
+                  <circle cx="108" cy="472" r="24" fill="none" stroke="#F4F6F3" stroke-width="3"/>
+                  <line x1="210" y1="454" x2="298" y2="454" stroke="#0F1218" stroke-width="4"/>
+                  <line x1="210" y1="472" x2="280" y2="472" stroke="#0F1218" stroke-width="4"/>
+                  <line x1="210" y1="490" x2="292" y2="490" stroke="#0F1218" stroke-width="4"/>
+                  <text x="352" y="481" fill="#FFFFFF" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24">FIN</text>
+                </g>
+              </svg>
+
+              <div class="crop-shade crop-shade-top" id="shadeTop" aria-hidden="true"></div>
+              <div class="crop-shade crop-shade-bottom" id="shadeBottom" aria-hidden="true"></div>
+              <div class="crop-shade crop-shade-left" id="shadeLeft" aria-hidden="true"></div>
+              <div class="crop-shade crop-shade-right" id="shadeRight" aria-hidden="true"></div>
+
+              <div class="crop-frame" id="cropFrame" role="group" aria-label="Draggable panel crop selection" tabindex="0">
+                <span class="crop-tag mono tabular" id="cropDimsTag">440 × 196 px</span>
+                <div class="crop-handle handle-nw" data-handle="nw" aria-hidden="true"></div>
+                <div class="crop-handle handle-ne" data-handle="ne" aria-hidden="true"></div>
+                <div class="crop-handle handle-sw" data-handle="sw" aria-hidden="true"></div>
+                <div class="crop-handle handle-se" data-handle="se" aria-hidden="true"></div>
+              </div>
+
+              <div class="shutter-flash" id="shutterFlash" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="grab-info">
+            <h2>Grab crisp native-res panels straight out of any page.</h2>
+            <p>
+              Instead of blurry screenshots, ReadRichards crops straight from the decoded image region using <code>BitmapRegionDecoder</code> and writes lossless PNGs via <code>MediaStore</code> directly into <code>Pictures/ReadRichards/</code>.
+            </p>
+
+            <div class="preset-row" role="group" aria-label="Panel crop presets">
+              <button class="seg-btn is-active" type="button" data-crop-preset="splash">Top Splash</button>
+              <button class="seg-btn" type="button" data-crop-preset="diamond">Signal Beat</button>
+              <button class="seg-btn" type="button" data-crop-preset="dialogue">Blue Frame</button>
+              <button class="seg-btn" type="button" data-crop-preset="strip">Closing Tier</button>
+            </div>
+
+            <div class="coord-readout mono tabular" aria-live="polite">
+              <div><span>X</span><strong id="cropX">20</strong></div>
+              <div><span>Y</span><strong id="cropY">20</strong></div>
+              <div><span>W</span><strong id="cropW">440</strong></div>
+              <div><span>H</span><strong id="cropH">196</strong></div>
+              <div><span>RATIO</span><strong id="cropRatio">2.24:1</strong></div>
+            </div>
+
+            <div class="grab-actions">
+              <button class="btn btn-vermilion" id="grabActionBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+                  <path d="M6 2v14h14M2 6h14v14"/>
+                </svg>
+                <span>Grab selection</span>
+              </button>
+              <button class="btn btn-outline" id="downloadCropBtn" type="button" hidden>
+                Download preview PNG
+              </button>
+            </div>
+
+            <div class="grab-result" id="grabResult" aria-live="polite">
+              <div class="grab-result-head">
+                <span class="grab-result-title" id="grabResultTitle">Top Splash · Live crop preview</span>
+                <span class="mono tabular grab-result-path" id="grabResultPath">Pictures/ReadRichards/</span>
+              </div>
+              <div class="grab-preview-frame" id="grabPreviewFrame">
+                <canvas id="grabPreviewCanvas" width="440" height="196" aria-label="Captured panel crop preview"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save a Line (Books -> 9:16 IG Stories / MyDays Quote Card) -->
+        <div class="save-line-grid" id="captureLinePane" role="tabpanel" aria-labelledby="capTabLine" hidden>
+          <div class="story-card-wrap">
+            <div class="story-card card-theme-bristol" id="storyCardPreview" aria-label="Live 9:16 quote card preview for Stories and MyDays">
+              <div class="story-card-top mono">
+                <span>9:16 STORY CARD</span>
+                <span>READRICHARDS</span>
+              </div>
+              <blockquote class="story-quote" id="storyQuoteText">
+                “The sea is everything. It covers seven tenths of the terrestrial globe. Its breath is pure and healthy.”
+              </blockquote>
+              <div class="story-watermark">
+                <strong id="storyBookTitle">Twenty Thousand Leagues Under the Seas</strong>
+                <span id="storyBookAuthor">Jules Verne</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grab-info">
+            <h2>Reading a book? Save a line as a 9:16 Story card.</h2>
+            <p>
+              When there are no panels to crop, tap <strong>SAVE A LINE</strong> inside the book reader, select any sentence or paragraph, pick a curated paper/ink theme, and export a crisp 9:16 card ready for IG Stories or MyDays with a quiet bottom watermark of the book title and author — saved directly to <code>Pictures/ReadRichards/</code>.
+            </p>
+
+            <div class="control-block" style="margin-top: 22px;">
+              <span class="control-label">Pick a passage</span>
+              <div class="quote-picker" role="radiogroup" aria-label="Public-domain book passages">
+                <button class="quote-option is-active" type="button" role="radio" aria-checked="true" data-quote-idx="0">
+                  <strong>“The sea is everything…”</strong>
+                  <span>Twenty Thousand Leagues Under the Seas — Jules Verne</span>
+                </button>
+                <button class="quote-option" type="button" role="radio" aria-checked="false" data-quote-idx="1">
+                  <strong>“Beware; for I am fearless, and therefore powerful.”</strong>
+                  <span>Frankenstein — Mary Shelley</span>
+                </button>
+                <button class="quote-option" type="button" role="radio" aria-checked="false" data-quote-idx="2">
+                  <strong>“Whenever I find myself growing grim about the mouth…”</strong>
+                  <span>Moby-Dick — Herman Melville</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block" style="margin-top: 20px;">
+              <span class="control-label">Paper &amp; ink theme</span>
+              <div class="theme-swatches card-theme-swatches" role="group" aria-label="Quote card paper and ink themes">
+                <button class="theme-swatch is-active" type="button" data-card-theme="bristol" aria-pressed="true">
+                  <span class="swatch-chip swatch-light" aria-hidden="true"></span>
+                  <span>Bristol Light</span>
+                </button>
+                <button class="theme-swatch" type="button" data-card-theme="sepia" aria-pressed="false">
+                  <span class="swatch-chip swatch-sepia" aria-hidden="true"></span>
+                  <span>Warm Sepia</span>
+                </button>
+                <button class="theme-swatch" type="button" data-card-theme="cobalt" aria-pressed="false">
+                  <span class="swatch-chip swatch-cobalt" aria-hidden="true"></span>
+                  <span>Cobalt Ink</span>
+                </button>
+                <button class="theme-swatch" type="button" data-card-theme="amoled" aria-pressed="false">
+                  <span class="swatch-chip swatch-amoled" aria-hidden="true"></span>
+                  <span>Night Black</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grab-actions" style="margin-top: 22px;">
+              <button class="btn btn-vermilion" id="saveLineBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+                  <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+                </svg>
+                <span>Export 9:16 PNG preview</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Scoped Ambient Soundscapes (Cobalt Committed Surface) -->
+    <section class="band band-cobalt" id="ambient">
+      <div class="shell">
+        <div class="ambient-head">
+          <div>
+            <h2>Ambient sound only where you read.</h2>
+            <p class="ambient-lead">
+              Six bundled offline seamless loops plus royalty-free online stream search and local caching. Move from Title Overview into Chapter 1 and 2 with zero interruption — return to Home or Library and it fades out and stops automatically.
+            </p>
+          </div>
+          <p class="preview-disclosure">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v4m0 4h.01"/>
+            </svg>
+            <span>Browser audio preview synthesized via Web Audio API. On Android, offline looping <code>.ogg</code> tracks ship bundled inside the app.</span>
+          </p>
+        </div>
+
+        <div class="ambient-layout">
+          <div class="scope-simulator">
+            <span class="cobalt-label">Test the scoping rule</span>
+            <div class="scope-tabs" role="group" aria-label="Simulated app screen scope">
+              <button class="scope-btn" type="button" data-scope="home" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>
+                <span>Home / Library</span>
+              </button>
+              <button class="scope-btn is-active" type="button" data-scope="overview" aria-pressed="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h6M8 17h4"/></svg>
+                <span>Title Overview</span>
+              </button>
+              <button class="scope-btn" type="button" data-scope="reader" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M2 5h8a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H2zM22 5h-8a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h8z"/></svg>
+                <span>Chapter Reader</span>
+              </button>
+            </div>
+
+            <div class="scope-status-panel" aria-live="polite">
+              <div class="scope-status-top">
+                <span class="status-dot" id="ambientDot" aria-hidden="true"></span>
+                <strong id="scopeStatusText">Scope armed — ready to play inside Title Overview</strong>
+              </div>
+              <p class="scope-status-sub" id="scopeStatusDetail">Pick a track and press Preview audio. Switching to Chapter Reader keeps playback running uninterrupted; Home / Library fades it out immediately.</p>
+
+              <div class="ambient-player-controls">
+                <button class="btn btn-paper" id="ambientPlayBtn" type="button">
+                  <svg id="ambientPlayIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+                  <span id="ambientPlayLabel">Preview audio</span>
+                </button>
+                <div class="volume-wrap">
+                  <label class="mono" for="ambientVolume">VOL</label>
+                  <input class="draft-slider slider-on-cobalt" id="ambientVolume" type="range" min="0" max="100" value="42">
+                  <span class="mono tabular" id="ambientVolumeVal">42%</span>
+                </div>
+                <div class="eq-bars" id="eqBars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-list" role="radiogroup" aria-label="Six bundled ambient soundscapes">
+            <button class="track-item is-active" type="button" role="radio" aria-checked="true" data-track="rain">
+              <span class="track-name">Soft Rain</span>
+              <span class="track-desc">Filtered window rain with gentle drops</span>
+            </button>
+            <button class="track-item" type="button" role="radio" aria-checked="false" data-track="fireplace">
+              <span class="track-name">Fireplace Crackle</span>
+              <span class="track-desc">Low hearth warmth and soft embers</span>
+            </button>
+            <button class="track-item" type="button" role="radio" aria-checked="false" data-track="library">
+              <span class="track-name">Quiet Library</span>
+              <span class="track-desc">Still room air with distant hush</span>
+            </button>
+            <button class="track-item" type="button" role="radio" aria-checked="false" data-track="wind">
+              <span class="track-name">Night Breeze</span>
+              <span class="track-desc">Slowly drifting open-window air</span>
+            </button>
+            <button class="track-item" type="button" role="radio" aria-checked="false" data-track="ocean">
+              <span class="track-name">Coastal Surf</span>
+              <span class="track-desc">Gentle swell rising and receding</span>
+            </button>
+            <button class="track-item" type="button" role="radio" aria-checked="false" data-track="brown">
+              <span class="track-name">Deep Brown Noise</span>
+              <span class="track-desc">Smooth low-end focus bed</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Active Sources & Private Source / Public Verified Binary Split -->
+    <section class="band band-paper" id="sources">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Open catalogs, automatic updates, and a clean binary release model.</h2>
+          <p>ReadRichards pulls from official keyless public APIs and an active parser layer while keeping app source code private and publishing only verified signed APKs here.</p>
+        </div>
+
+        <div class="ledger-grid">
+          <div class="ledger-col">
+            <h3 class="ledger-heading">Active auto-updating sources</h3>
+            <ul class="source-rows">
+              <li>
+                <strong>MangaDex v5</strong>
+                <span>Keyless official API · Manga &amp; latest chapter updates</span>
+              </li>
+              <li>
+                <strong>Internet Archive Comics &amp; Books</strong>
+                <span>Public-domain comics, pulps, and scanned volumes</span>
+              </li>
+              <li>
+                <strong>Gutendex / Project Gutenberg</strong>
+                <span>Reflowable EPUB &amp; HTML classic literature</span>
+              </li>
+              <li>
+                <strong>Open Library</strong>
+                <span>Structured metadata, search, and open catalog editions</span>
+              </li>
+              <li>
+                <strong>Standard Ebooks Atom feed</strong>
+                <span>Proofread, freshly typeset public-domain books</span>
+              </li>
+              <li>
+                <strong>Kotatsu-Redo parser layer</strong>
+                <span>Multi-source comic &amp; manhwa catalog integration</span>
+              </li>
+              <li>
+                <strong>Local files on device</strong>
+                <span>Import <code>.cbz</code>, <code>.epub</code>, and <code>.pdf</code> directly with zero cloud upload</span>
+              </li>
+            </ul>
+            <p class="ledger-footnote">Background refresh checks followed titles for new chapters and issues and fires Android Library notifications.</p>
+          </div>
+
+          <div class="ledger-col ledger-col-privacy">
+            <h3 class="ledger-heading">Private source, public verified APK</h3>
+            <div class="privacy-split">
+              <div class="split-row">
+                <span class="split-badge badge-private">Private repo</span>
+                <p><strong>sanplawir/ReadRichards</strong> stores application source code and signing workflows privately. It is not publicly browsable.</p>
+              </div>
+              <div class="split-row">
+                <span class="split-badge badge-public">Public release</span>
+                <p><strong>sanplawir/ReadRichards-site</strong> publishes only this download page, <code>version.json</code>, R8-minified signed APKs, and exact SHA-256 checksums.</p>
+              </div>
+            </div>
+
+            <div class="manifest-box" aria-label="Live version.json update manifest summary">
+              <div class="manifest-box-head">
+                <span class="manifest-box-title">In-app auto-updater manifest</span>
+                <span class="manifest-pill mono" id="manifestPill">LIVE JSON</span>
+              </div>
+              <pre class="manifest-code mono" id="manifestPreview">{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "releasedAt": "2026-12-23T01:35:00+08:00",
+  "minAndroidSdk": 26,
+  "apkSizeBytes": 7712552,
+  "sha256": "719303b29c13a28173dafdea1bb87e8115966fef126bf5191555a0673bf080f3",
+  "mandatory": false
+}</pre>
+              <p class="manifest-explain">Whenever a new release or patch lands here, the app pops an update prompt and notification, downloads the APK, checks the SHA-256 digest, and only then invokes Android's installer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Four-Step Sideload Install Guide -->
+    <section class="band band-mat" id="install">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Install and verify in four quick steps.</h2>
+          <p>Works on any Android 8.0+ (API 26) phone or tablet without an external app store account.</p>
+        </div>
+
+        <ol class="install-steps">
+          <li class="install-step">
+            <span class="step-num mono tabular">01</span>
+            <h3>Download APK</h3>
+            <p>Tap the download button above or pull the file directly from GitHub Releases so you get the signed R8-minified binary.</p>
+          </li>
+          <li class="install-step">
+            <span class="step-num mono tabular">02</span>
+            <h3>Allow from browser</h3>
+            <p>Open the downloaded APK. If Android asks, toggle <em>Allow from this source</em> once for your browser or file manager.</p>
+          </li>
+          <li class="install-step">
+            <span class="step-num mono tabular">03</span>
+            <h3>Install &amp; enable alerts</h3>
+            <p>Finish installing ReadRichards. Optionally allow notifications so background chapter updates and patch popups reach you.</p>
+          </li>
+          <li class="install-step">
+            <span class="step-num mono tabular">04</span>
+            <h3>Verify SHA-256</h3>
+            <p>Match the downloaded APK against the checksum listed in <code>version.json</code> before installing on your device.</p>
+          </li>
+        </ol>
+
+        <div class="verify-cmd-box">
+          <div class="verify-cmd-head">
+            <div class="segmented-row" role="group" aria-label="Choose checksum verification shell">
+              <button class="seg-btn is-active" type="button" data-os="windows" aria-pressed="true">Windows PowerShell</button>
+              <button class="seg-btn" type="button" data-os="unix" aria-pressed="false">macOS / Linux</button>
+            </div>
+            <button class="checksum-copy verify-copy-btn" id="copyCmdBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11"/>
+                <path d="M5 15H4V4h11v1"/>
+              </svg>
+              <span id="copyCmdLabel">Copy command</span>
+            </button>
+          </div>
+          <pre class="verify-code mono" id="verifyCommand">Get-FileHash .\ReadRichards-v1.0.0.apk -Algorithm SHA256</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Ink Band -->
+    <section class="closing-band">
+      <div class="shell closing-inner">
+        <div>
+          <h2>Ready for your next chapter.</h2>
+          <p>Android 8.0+ · Signed R8-minified APK · SHA-256 verified auto-updates.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-vermilion btn-lg" id="footerDownloadCta" href="https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.0/ReadRichards-v1.0.0.apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+            </svg>
+            <span id="footerDownloadLabel">Download APK · v1.0.0</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark">ReadRichards</span>
+        <span class="footer-note">Public release distribution only · Signed binary &amp; manifest.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="version.json">version.json</a>
+        <a href="https://github.com/sanplawir/ReadRichards-site/releases">GitHub Releases</a>
+        <a href="#install">Install guide</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
