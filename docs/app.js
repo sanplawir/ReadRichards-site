@@ -2,14 +2,14 @@
   "use strict";
 
   const FALLBACK_MANIFEST = {
-    versionCode: 3,
-    versionName: "1.0.2",
-    releasedAt: "2026-12-23T07:51:00+08:00",
-    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.2/ReadRichards-v1.0.2.apk",
+    versionCode: 4,
+    versionName: "1.0.3",
+    releasedAt: "2026-12-23T08:11:00+08:00",
+    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.3/ReadRichards-v1.0.3.apk",
     apkSizeBytes: 7810860,
-    sha256: "66ec965934cf38bf99ae9e3e24359ef1174cb7d2c9c0cdedf33e56344b9e7412",
+    sha256: "e47137d818978c2e56333a9656ac62c60ab37bf072692d9de6928f3dbed4c91e",
     minAndroidSdk: 26,
-    releaseNotes: "v1.0.2 speed & reliability release: Fixed MangaFire (EN) live VRF key extraction via polling WebViewJsEvaluator, added fast complete WeebCentral source for Manga & Manhwa (zero missing chapters), added blazing-fast ComicHub (Western Comics) source (~400ms detail / ~590ms issue pages) replacing slow Archive defaults, upgraded Books to instant UTF-8 plain-text streaming + lazy on-demand EPUB chapter parsing (zero timeouts), and cleaned broken/Cloudflare community sources.",
+    releaseNotes: "v1.0.3 chapter-completeness patch: Removed the 50-issue chapter limit on ComicHub comics by fetching all paginated chapter pages in parallel (up to 2,500 issues per series), added automatic cross-source chapter mirror fallback so DMCA'd or 0-chapter manhwas/mangas (including Solo Leveling's 201 chapters) automatically load full readable chapters from WeebCentral/MangaFire/community mirrors, and deduplicated Discover titles preferring complete mirrors.",
     mandatory: false
   };
 
