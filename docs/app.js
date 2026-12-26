@@ -2,14 +2,14 @@
   "use strict";
 
   const FALLBACK_MANIFEST = {
-    versionCode: 5,
-    versionName: "1.0.4",
-    releasedAt: "2026-12-26T20:00:00+08:00",
-    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.4/ReadRichards-v1.0.4.apk",
+    versionCode: 6,
+    versionName: "1.0.5",
+    releasedAt: "2026-12-26T22:47:00+08:00",
+    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.5/ReadRichards-v1.0.5.apk",
     apkSizeBytes: 7827244,
-    sha256: "59b2bbb484719a081ce94536f7bf74356e1a5da16a404bda4558503bf445c0ad",
+    sha256: "536bd9dc88ee49e49690484766ee5c4df0d2944672d798cff56a3d5861ae4691",
     minAndroidSdk: 26,
-    releaseNotes: "v1.0.4 comics HTTP/HTTPS reliability fix: Added host-scoped browser Referer/User-Agent headers and cookieless session isolation for ComicHub (eliminating Cloudflare HTTP 400 stale-cookie and HTTP 403 missing-Referer errors on comic issues, page images, and Grab Panel), added TLS ConnectionSpec compatibility with automatic HTTP/1.1 & transient retry fallback, normalized comic issue URLs with single-page fallback when /all fails, and reduced chapter-list pagination bursts.",
+    releaseNotes: "v1.0.5 comics HTTP 404 fix: Added ReadComicsOnline (readcomicsonline.lol) as the primary Western Comics source with direct WebP CDN & Cloudflare R2 pages (fixing HTTP 404 dead-storage gaps on Uncanny X-Men 2024, Fantastic Four 2025, Walking Dead, Batman, Spider-Man & Invincible), added automatic dead-404 page mirror fallback from ComicHub to ReadComicsOnline, and fixed Annual/Special numbering so Annual 2026 no longer appears as Issue #2026.",
     mandatory: false
   };
 
