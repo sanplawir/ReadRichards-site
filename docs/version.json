@@ -1,11 +1,11 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
-  "releasedAt": "2026-12-23T08:11:00+08:00",
-  "apkUrl": "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.3/ReadRichards-v1.0.3.apk",
-  "apkSizeBytes": 7810860,
-  "sha256": "e47137d818978c2e56333a9656ac62c60ab37bf072692d9de6928f3dbed4c91e",
+  "versionCode": 5,
+  "versionName": "1.0.4",
+  "releasedAt": "2026-12-26T20:00:00+08:00",
+  "apkUrl": "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.4/ReadRichards-v1.0.4.apk",
+  "apkSizeBytes": 7827244,
+  "sha256": "59b2bbb484719a081ce94536f7bf74356e1a5da16a404bda4558503bf445c0ad",
   "minAndroidSdk": 26,
-  "releaseNotes": "v1.0.3 chapter-completeness patch: Removed the 50-issue chapter limit on ComicHub comics by fetching all paginated chapter pages in parallel (up to 2,500 issues per series), added automatic cross-source chapter mirror fallback so DMCA'd or 0-chapter manhwas/mangas (including Solo Leveling's 201 chapters) automatically load full readable chapters from WeebCentral/MangaFire/community mirrors, and deduplicated Discover titles preferring complete mirrors.",
+  "releaseNotes": "v1.0.4 comics HTTP/HTTPS reliability fix: Added host-scoped browser Referer/User-Agent headers and cookieless session isolation for ComicHub (eliminating Cloudflare HTTP 400 stale-cookie and HTTP 403 missing-Referer errors on comic issues, page images, and Grab Panel), added TLS ConnectionSpec compatibility with automatic HTTP/1.1 & transient retry fallback, normalized comic issue URLs with single-page fallback when /all fails, and reduced chapter-list pagination bursts.",
   "mandatory": false
 }
