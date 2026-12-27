@@ -2,14 +2,14 @@
   "use strict";
 
   const FALLBACK_MANIFEST = {
-    versionCode: 6,
-    versionName: "1.0.5",
-    releasedAt: "2026-12-26T22:47:00+08:00",
-    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.5/ReadRichards-v1.0.5.apk",
-    apkSizeBytes: 7827244,
-    sha256: "536bd9dc88ee49e49690484766ee5c4df0d2944672d798cff56a3d5861ae4691",
+    versionCode: 7,
+    versionName: "1.0.6",
+    releasedAt: "2026-12-27T15:39:00+08:00",
+    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.6/ReadRichards-v1.0.6.apk",
+    apkSizeBytes: 7827240,
+    sha256: "e401f897ed58b408a0ba38801a9d2c04734afcb7231a1c57b3a4632993fa2317",
     minAndroidSdk: 26,
-    releaseNotes: "v1.0.5 comics HTTP 404 fix: Added ReadComicsOnline (readcomicsonline.lol) as the primary Western Comics source with direct WebP CDN & Cloudflare R2 pages (fixing HTTP 404 dead-storage gaps on Uncanny X-Men 2024, Fantastic Four 2025, Walking Dead, Batman, Spider-Man & Invincible), added automatic dead-404 page mirror fallback from ComicHub to ReadComicsOnline, and fixed Annual/Special numbering so Annual 2026 no longer appears as Issue #2026.",
+    releaseNotes: "v1.0.6 reader zoom & image-header update: Added pinch-to-zoom (1x–3x), panning, and double-tap reset to Paged Reading Modes (RTL manga & LTR comics) while preserving HD resolution via graphicsLayer, preserved long-press Grab Panel and page-change zoom reset, kept Long Strip zoom intact, and ensured User-Agent, Referer, Accept, and Accept-Language headers are always sent on image requests while honoring source-specific headers and retry cache busting.",
     mandatory: false
   };
 
@@ -88,7 +88,7 @@
   function applyManifest(data, isLive) {
     activeManifest = { ...FALLBACK_MANIFEST, ...data };
     const vText = `v${activeManifest.versionName}`;
-    const dateText = String(activeManifest.releasedAt || "").slice(0, 10) || "2026-12-26";
+    const dateText = String(activeManifest.releasedAt || "").slice(0, 10) || "2026-12-27";
     const hasHash = Boolean(activeManifest.sha256 && /^[a-fA-F0-9]{64}$/.test(activeManifest.sha256));
 
     const links = [
