@@ -2,14 +2,14 @@
   "use strict";
 
   const FALLBACK_MANIFEST = {
-    versionCode: 8,
-    versionName: "1.0.7",
-    releasedAt: "2026-12-27T19:33:06+08:00",
-    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.7/ReadRichards-v1.0.7.apk",
+    versionCode: 9,
+    versionName: "1.0.8",
+    releasedAt: "2026-12-27T22:33:28+08:00",
+    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.8/ReadRichards-v1.0.8.apk",
     apkSizeBytes: 7909996,
-    sha256: "61a2a0810f47cbc153299d76c6708367a2de28e0c5d1f83b96d867a4c0aa3987",
+    sha256: "3c0618352a4ed54c6c7ec46096ca518668563599a42a6e7cb6207581262befd9",
     minAndroidSdk: 26,
-    releaseNotes: "v1.0.7 reader HD zoom & comics source update: Disabled legacy ComicHub by default with ReadComicsOnline as primary Western Comics source and year/volume-stripped mirror failover, added true HD Telephoto sub-sampling zoom (up to 5x) in Paged reading modes and full-res HD zoom in Long-Strip, upgraded PDF rendering to 2160px, and removed long-press Grab Panel triggers to prevent accidental popups (use the HUD Grab Panel button).",
+    releaseNotes: "v1.0.8 Phase 3 stability & polish update: Preserved Library bookmarks and reading progress when transparently routing ComicHub titles to ReadComicsOnline, fixed ongoing/range comic year matching (e.g. (2024-), (2016-2024)), avoided false HTTP 404 errors on empty page lists, added safe series URL encoding, clipped & reset Long-Strip zoom on chapter switches, and improved 2-finger pinch/pan responsiveness while keeping Retry buttons clickable.",
     mandatory: false
   };
 
