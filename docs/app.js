@@ -2,14 +2,14 @@
   "use strict";
 
   const FALLBACK_MANIFEST = {
-    versionCode: 7,
-    versionName: "1.0.6",
-    releasedAt: "2026-12-27T15:39:00+08:00",
-    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.6/ReadRichards-v1.0.6.apk",
-    apkSizeBytes: 7827240,
-    sha256: "e401f897ed58b408a0ba38801a9d2c04734afcb7231a1c57b3a4632993fa2317",
+    versionCode: 8,
+    versionName: "1.0.7",
+    releasedAt: "2026-12-27T19:33:06+08:00",
+    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.7/ReadRichards-v1.0.7.apk",
+    apkSizeBytes: 7909996,
+    sha256: "61a2a0810f47cbc153299d76c6708367a2de28e0c5d1f83b96d867a4c0aa3987",
     minAndroidSdk: 26,
-    releaseNotes: "v1.0.6 reader zoom & image-header update: Added pinch-to-zoom (1x–3x), panning, and double-tap reset to Paged Reading Modes (RTL manga & LTR comics) while preserving HD resolution via graphicsLayer, preserved long-press Grab Panel and page-change zoom reset, kept Long Strip zoom intact, and ensured User-Agent, Referer, Accept, and Accept-Language headers are always sent on image requests while honoring source-specific headers and retry cache busting.",
+    releaseNotes: "v1.0.7 reader HD zoom & comics source update: Disabled legacy ComicHub by default with ReadComicsOnline as primary Western Comics source and year/volume-stripped mirror failover, added true HD Telephoto sub-sampling zoom (up to 5x) in Paged reading modes and full-res HD zoom in Long-Strip, upgraded PDF rendering to 2160px, and removed long-press Grab Panel triggers to prevent accidental popups (use the HUD Grab Panel button).",
     mandatory: false
   };
 
