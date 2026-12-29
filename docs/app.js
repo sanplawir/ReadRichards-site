@@ -2,14 +2,14 @@
   "use strict";
 
   const FALLBACK_MANIFEST = {
-    versionCode: 9,
-    versionName: "1.0.8",
-    releasedAt: "2026-12-27T22:33:28+08:00",
-    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.8/ReadRichards-v1.0.8.apk",
-    apkSizeBytes: 7909996,
-    sha256: "3c0618352a4ed54c6c7ec46096ca518668563599a42a6e7cb6207581262befd9",
+    versionCode: 10,
+    versionName: "1.0.9",
+    releasedAt: "2026-12-29T22:03:24+08:00",
+    apkUrl: "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.9/ReadRichards-v1.0.9.apk",
+    apkSizeBytes: 7959148,
+    sha256: "0da4b8df7dfc8445fe3c99614cfddd8ea3c8094b46b22e860017bcd9558bf67e",
     minAndroidSdk: 26,
-    releaseNotes: "v1.0.8 Phase 3 stability & polish update: Preserved Library bookmarks and reading progress when transparently routing ComicHub titles to ReadComicsOnline, fixed ongoing/range comic year matching (e.g. (2024-), (2016-2024)), avoided false HTTP 404 errors on empty page lists, added safe series URL encoding, clipped & reset Long-Strip zoom on chapter switches, and improved 2-finger pinch/pan responsiveness while keeping Retry buttons clickable.",
+    releaseNotes: "v1.0.9 Western Comics expansion & custom server update: Upgraded Internet Archive Comics to 38,500+ English multi-era comics with fast BookReaderImages.php JPEG streaming; added Komga REST API v1 and OPDS 1.2 / OPDS-PSE custom server connector with Test Connection; added category-specific genres (Manga, Manhwa, Comics, Books, All), Comics Source filter pills, and Comic Era presets; removed dead ComicHub with automatic bookmark migration to ReadComicsOnline; added Comic Book Plus (1930s–1960s) as an opt-in source in Settings → Sources (disabled by default due to Cloudflare challenge on some networks).",
     mandatory: false
   };
 
