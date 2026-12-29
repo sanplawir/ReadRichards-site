@@ -8,21 +8,21 @@ The ReadRichards application source code is maintained separately in a private r
 
 - **Download Site:** https://sanplawir.github.io/ReadRichards-site/
 - **Version Manifest:** https://sanplawir.github.io/ReadRichards-site/version.json
-- **Latest APK Release:** https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.9/ReadRichards-v1.0.9.apk
+- **Latest APK Release:** https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.10/ReadRichards-v1.0.10.apk
 
-## Latest Verified Release (`v1.0.9`)
+## Latest Verified Release (`v1.0.10`)
 
-- **Size:** `7,959,148` bytes (`7.59 MB`)
+- **Size:** `7,959,144` bytes (`7.59 MB`)
 - **Min Android:** 8.0+ (API 26)
-- **Released:** `2026-12-29T22:03:24+08:00`
-- **SHA-256:** `0da4b8df7dfc8445fe3c99614cfddd8ea3c8094b46b22e860017bcd9558bf67e`
+- **Released:** `2026-12-30T06:28:00+08:00`
+- **SHA-256:** `60b058cbffaedda8b3de0513655b7604b8aa223e1188df5ae6ad898807846d0b`
 
 ## Verifying a Download
 
 Every release published in `docs/version.json` includes its exact byte size (`apkSizeBytes`) and `sha256` checksum. Before installing, compare the downloaded APK hash against the manifest:
 
-- **Windows (PowerShell):** `Get-FileHash .\ReadRichards-v1.0.9.apk -Algorithm SHA256`
-- **macOS / Linux:** `sha256sum ReadRichards-v1.0.9.apk`
+- **Windows (PowerShell):** `Get-FileHash .\ReadRichards-v1.0.10.apk -Algorithm SHA256`
+- **macOS / Linux:** `sha256sum ReadRichards-v1.0.10.apk`
 
 ## Repository Layout
 

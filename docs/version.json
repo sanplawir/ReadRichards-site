@@ -1,11 +1,11 @@
 {
-  "versionCode": 10,
-  "versionName": "1.0.9",
-  "releasedAt": "2026-12-29T22:03:24+08:00",
-  "apkUrl": "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.9/ReadRichards-v1.0.9.apk",
-  "apkSizeBytes": 7959148,
-  "sha256": "0da4b8df7dfc8445fe3c99614cfddd8ea3c8094b46b22e860017bcd9558bf67e",
+  "versionCode": 11,
+  "versionName": "1.0.10",
+  "releasedAt": "2026-12-30T06:28:00+08:00",
+  "apkUrl": "https://github.com/sanplawir/ReadRichards-site/releases/download/v1.0.10/ReadRichards-v1.0.10.apk",
+  "apkSizeBytes": 7959144,
+  "sha256": "60b058cbffaedda8b3de0513655b7604b8aa223e1188df5ae6ad898807846d0b",
   "minAndroidSdk": 26,
-  "releaseNotes": "v1.0.9 Western Comics expansion & custom server update: Upgraded Internet Archive Comics to 38,500+ English multi-era comics with fast BookReaderImages.php JPEG streaming; added Komga REST API v1 and OPDS 1.2 / OPDS-PSE custom server connector with Test Connection; added category-specific genres (Manga, Manhwa, Comics, Books, All), Comics Source filter pills, and Comic Era presets; removed dead ComicHub with automatic bookmark migration to ReadComicsOnline; added Comic Book Plus (1930s–1960s) as an opt-in source in Settings → Sources (disabled by default due to Cloudflare challenge on some networks).",
+  "releaseNotes": "v1.0.10 Discover browsing & multi-source search fix: Preserved exact Discover scroll position when pressing Back or exiting any title across all categories; added auto-minimizing top header on scroll (tap anywhere on the minimized top bar to expand categories/filters); fixed All-category search blending so slower sources (Internet Archive, Kotatsu, MangaDex, WeebCentral, Gutendex) are never cut off by fast cached sources; sanitized Internet Archive Solr search queries.",
   "mandatory": false
 }
