@@ -203,192 +203,86 @@
   });
 
   /* ------------------------------------------------------------------
-   * 1. Reader Mode Switcher Proof Plate
+   * 1. Interactive Format & Feature Spec Sheet
    * ------------------------------------------------------------------ */
   const READER_MODES = {
     manga: {
-      dirLabel: "← RTL",
-      total: 3,
-      render(page) {
-        const titles = [
-          "CHAPTER 01 · OPEN HARBOR",
-          "CHAPTER 01 · BREAKWATER",
-          "CHAPTER 01 · SIGNAL TOWER"
-        ];
-        const tone = page === 1 ? "#0F4FC2" : page === 2 ? "#0F1218" : "#D63B1A";
-        const rightTag = page === 1 ? "READ FIRST →" : `PANEL ${page * 2}`;
-        return `
-          <svg class="stage-anim" viewBox="0 0 480 390" role="img" aria-label="Manga right-to-left page ${page}">
-            <defs>
-              <pattern id="mTone" width="6" height="6" patternUnits="userSpaceOnUse">
-                <circle cx="3" cy="3" r="1.35" fill="#0F1218" opacity="0.28"/>
-              </pattern>
-            </defs>
-            <rect width="480" height="390" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
-            <!-- Right-to-left top right panel -->
-            <rect x="260" y="18" width="202" height="162" fill="#F4F6F3" stroke="#0F1218" stroke-width="3"/>
-            <rect x="260" y="18" width="202" height="90" fill="url(#mTone)"/>
-            <polygon points="361,158 310,60 412,60" fill="${tone}" opacity="0.88"/>
-            <circle cx="361" cy="112" r="22" fill="#FFFFFF" stroke="#0F1218" stroke-width="2.5"/>
-            <rect x="276" y="138" width="102" height="24" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
-            <text x="285" y="154" font-family="Azeret Mono, monospace" font-size="9.5" font-weight="600" fill="#0F1218">${rightTag}</text>
-
-            <!-- Top left follow-up panel -->
-            <rect x="18" y="18" width="226" height="162" fill="#0F1218" stroke="#0F1218" stroke-width="3"/>
-            <g stroke="#FFFFFF" stroke-width="2" opacity="0.85">
-              <line x1="131" y1="99" x2="26" y2="28"/><line x1="131" y1="99" x2="26" y2="99"/>
-              <line x1="131" y1="99" x2="26" y2="170"/><line x1="131" y1="99" x2="236" y2="28"/>
-              <line x1="131" y1="99" x2="236" y2="100"/><line x1="131" y1="99" x2="236" y2="170"/>
-            </g>
-            <rect x="92" y="72" width="78" height="54" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
-            <text x="103" y="103" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14" fill="#0F1218">SNAP!</text>
-
-            <!-- Bottom wide climax panel -->
-            <rect x="18" y="196" width="444" height="176" fill="#EBF2FC" stroke="#0F1218" stroke-width="3"/>
-            <rect x="18" y="196" width="444" height="176" fill="url(#mTone)" opacity="0.45"/>
-            <line x1="18" y1="308" x2="462" y2="308" stroke="#0F1218" stroke-width="3"/>
-            <rect x="${42 + page * 36}" y="232" width="58" height="76" fill="#0F1218"/>
-            <rect x="${114 + page * 36}" y="216" width="44" height="92" fill="${tone}"/>
-            <rect x="292" y="218" width="148" height="30" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
-            <text x="304" y="237" font-family="Azeret Mono, monospace" font-size="9.5" font-weight="600" fill="#0F1218">${titles[page - 1]}</text>
-            <text x="32" y="346" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#0F1218">← SWIPE LEFT FOR NEXT</text>
-          </svg>
-        `;
-      }
+      dirLabel: "← RTL Paged",
+      title: "Right-to-left paged manga with 5× HD zoom.",
+      summary: "Native Compose pager tuned for Japanese tankobon spreads with automatic chapter mirror fallback when a source drops chapters.",
+      rows: [
+        { key: "Engine", value: "<strong>RTL Paged + Telephoto sub-sampling</strong> — zoom up to 5× without blurry downscaling." },
+        { key: "Sources", value: "<strong>MangaFire EN, WeebCentral, MangaDex v5</strong> &amp; Curated Community Catalog." },
+        { key: "Discovery", value: "Category-specific manga genres, infinite pagination, and instant multi-source search." },
+        { key: "Capture", value: "<strong>Grab Panel</strong> crops native-res lossless PNGs straight to <code>Pictures/ReadRichards/</code>." }
+      ]
     },
     manhwa: {
-      dirLabel: "↓ STRIP",
-      total: 1,
-      render() {
-        return `
-          <div class="strip-viewport stage-anim" aria-label="Scrollable manhwa long-strip preview">
-            <svg viewBox="0 0 420 200" role="img" aria-label="Manhwa vertical strip beat 1">
-              <rect width="420" height="200" fill="#0F4FC2"/>
-              <circle cx="320" cy="70" r="38" fill="#FFFFFF" opacity="0.92"/>
-              <path d="M0 140 L120 82 L220 124 L340 60 L420 112 L420 200 L0 200Z" fill="#0F1218"/>
-              <rect x="22" y="22" width="166" height="30" fill="#FFFFFF"/>
-              <text x="34" y="41" font-family="Azeret Mono, monospace" font-size="11" font-weight="600" fill="#0F1218">EPISODE 09 · SCROLL ↓</text>
-            </svg>
-            <svg viewBox="0 0 420 220" role="img" aria-label="Manhwa vertical strip beat 2">
-              <rect width="420" height="220" fill="#F4F6F3"/>
-              <rect x="30" y="20" width="360" height="178" fill="#FFFFFF" stroke="#0F1218" stroke-width="2.5"/>
-              <rect x="30" y="20" width="120" height="178" fill="#D63B1A"/>
-              <circle cx="270" cy="109" r="52" fill="#0F4FC2"/>
-              <circle cx="270" cy="109" r="26" fill="#F4F6F3"/>
-              <text x="50" y="114" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#FFFFFF">ZERO</text>
-              <text x="50" y="136" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#FFFFFF">GAPS.</text>
-            </svg>
-            <svg viewBox="0 0 420 180" role="img" aria-label="Manhwa vertical strip beat 3">
-              <rect width="420" height="180" fill="#0F1218"/>
-              <line x1="0" y1="90" x2="420" y2="90" stroke="#7EB5E6" stroke-width="2" stroke-dasharray="8 6"/>
-              <rect x="28" y="64" width="232" height="52" fill="#FFFFFF"/>
-              <text x="42" y="95" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#0F1218">CONTINUOUS LONG-STRIP</text>
-            </svg>
-          </div>
-        `;
-      }
+      dirLabel: "↓ Long-Strip",
+      title: "Gapless vertical long-strip built for webtoons.",
+      summary: "Seamless edge-to-edge scrolling rendered at original source resolution with multi-touch pinch zoom and effortless pan.",
+      rows: [
+        { key: "Engine", value: "<strong>Continuous Long-Strip</strong> — zero seam gaps, exact original-size image decoding." },
+        { key: "Sources", value: "<strong>WeebCentral, MangaFire EN, Community Catalog</strong> &amp; MangaDex Korean feeds." },
+        { key: "Discovery", value: "Manhwa-tailored genres (Martial Arts, Regression, System, Villainess) &amp; Latest Updates." },
+        { key: "Capture", value: "<strong>Grab Panel</strong> lets you frame and export crisp vertical scenes in one tap." }
+      ]
     },
     comic: {
-      dirLabel: "LTR →",
-      total: 3,
-      render(page) {
-        const captions = [
-          "ISSUE #01 · ARCHIVAL EDITION",
-          "ISSUE #01 · THE DOCKING RING",
-          "ISSUE #01 · HORIZON SIGNAL"
-        ];
-        const accent = page === 2 ? "#0F4FC2" : "#D63B1A";
-        return `
-          <svg class="stage-anim" viewBox="0 0 480 390" role="img" aria-label="Western comic left-to-right page ${page}">
-            <rect width="480" height="390" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
-            <!-- 2x2 Classic Grid -->
-            <rect x="18" y="18" width="214" height="114" fill="#FDECE8" stroke="#0F1218" stroke-width="3"/>
-            <rect x="30" y="30" width="166" height="24" fill="#FFFFFF" stroke="#0F1218" stroke-width="1.8"/>
-            <text x="38" y="46" font-family="Azeret Mono, monospace" font-size="9" font-weight="600" fill="#0F1218">${captions[page - 1]}</text>
-            <polygon points="36,118 118,68 202,118" fill="#0F4FC2"/>
-            <circle cx="176" cy="64" r="16" fill="${accent}"/>
-
-            <rect x="248" y="18" width="214" height="114" fill="#0F4FC2" stroke="#0F1218" stroke-width="3"/>
-            <circle cx="355" cy="75" r="36" fill="none" stroke="#FFFFFF" stroke-width="5"/>
-            <circle cx="355" cy="75" r="14" fill="#D63B1A"/>
-
-            <rect x="18" y="148" width="444" height="112" fill="#EBF2FC" stroke="#0F1218" stroke-width="3"/>
-            <rect x="38" y="172" width="194" height="36" rx="18" fill="#FFFFFF" stroke="#0F1218" stroke-width="2"/>
-            <text x="58" y="195" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="13" fill="#0F1218">LEFT TO RIGHT →</text>
-            <rect x="${280 + page * 12}" y="172" width="110" height="88" fill="#0F1218"/>
-
-            <rect x="18" y="276" width="140" height="96" fill="#0F1218" stroke="#0F1218" stroke-width="3"/>
-            <text x="38" y="330" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">0${page}</text>
-            <rect x="174" y="276" width="288" height="96" fill="${accent}" stroke="#0F1218" stroke-width="3"/>
-            <text x="196" y="332" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">CRISP GUTTERS.</text>
-          </svg>
-        `;
-      }
+      dirLabel: "LTR Paged →",
+      title: "Modern, classic &amp; self-hosted Western comics.",
+      summary: "Read modern weekly issues, 38,500+ multi-era Internet Archive comics, or connect your own Komga and OPDS-PSE libraries.",
+      rows: [
+        { key: "Engine", value: "<strong>LTR Paged + 5× HD sub-sampling zoom</strong> plus local <code>.cbz</code> / <code>.pdf</code> (2160px) import." },
+        { key: "Sources", value: "<strong>ReadComicsOnline, Internet Archive BookReader</strong>, Komga REST v1 &amp; OPDS-PSE." },
+        { key: "Discovery", value: "Direct Comic Source pills and <strong>Comic Era presets</strong> (Golden, Silver, 80s–90s, 2000s, Modern)." },
+        { key: "Capture", value: "<strong>Grab Panel</strong> saves clean splash pages and dialogue beats via MediaStore." }
+      ]
     },
     book: {
-      dirLabel: "REFLOW",
-      total: 3,
-      render(page) {
-        const chapters = [
-          {
-            head: "Chapter I · A Shifting Reef",
-            body: "The year 1866 was signalised by a remarkable incident, a mysterious and puzzling phenomenon, which doubtless no one has yet forgotten. Not to mention rumours which agitated the maritime population and excited the public mind."
-          },
-          {
-            head: "Chapter II · Pro and Con",
-            body: "At the period when these events took place, I had just returned from a scientific research in the disagreeable territory of Nebraska, in the United States. Every great port along the coast discussed the sightings in the open sea."
-          },
-          {
-            head: "Chapter III · I Form My Resolution",
-            body: "The frigate had every sail set and was making twelve knots under a steady breeze. For readers carrying EPUB or HTML classics, ReadRichards reflows typography cleanly to your preferred font, margin, and line height."
-          }
-        ];
-        const ch = chapters[page - 1];
-        return `
-          <div class="book-stage-card stage-anim">
-            <div>
-              <h3>${ch.head}</h3>
-              <p style="margin-top: 14px;">${ch.body}</p>
-            </div>
-            <div class="book-stage-meta">
-              <span>Standard Ebooks / Gutenberg sample</span>
-              <span>${page} of 3</span>
-            </div>
-          </div>
-        `;
-      }
+      dirLabel: "Reflow EPUB",
+      title: "Reflowed books with word-level quote cards.",
+      summary: "Fast UTF-8 text and lazy on-demand EPUB chapters with customizable Serif, Sans, and Mono typography and zero wait timeouts.",
+      rows: [
+        { key: "Engine", value: "<strong>Native Reflow Reader</strong> — Serif, Sans &amp; Mono stacks, adjustable sizing, 4 paper surfaces." },
+        { key: "Sources", value: "<strong>Gutendex (Project Gutenberg), Standard Ebooks</strong> &amp; local <code>.epub</code> / <code>.pdf</code> files." },
+        { key: "Selection", value: "<strong>Exact text highlighting</strong> — drag to pick the exact words you want, never forced paragraphs." },
+        { key: "Capture", value: "<strong>Save a Line</strong> exports clean 9:16 Story cards with subtle title &amp; author watermark." }
+      ]
     }
   };
 
   let currentMode = "manga";
-  let currentPage = 1;
   const stageEl = document.getElementById("readerStage");
   const dirBadgeEl = document.getElementById("readerDirectionBadge");
-  const pageLabelEl = document.getElementById("readerPageLabel");
-  const prevBtn = document.getElementById("readerPrevBtn");
-  const nextBtn = document.getElementById("readerNextBtn");
 
   function renderReaderStage() {
     const mode = READER_MODES[currentMode];
     if (!stageEl || !mode) return;
-    stageEl.innerHTML = mode.render(currentPage);
+    const rowsHtml = mode.rows.map((row) => `
+      <li class="feature-spec-row">
+        <span class="feature-spec-key">${row.key}</span>
+        <span class="feature-spec-val">${row.value}</span>
+      </li>
+    `).join("");
+    stageEl.innerHTML = `
+      <div class="feature-sheet stage-anim">
+        <div class="feature-sheet-head">
+          <h2>${mode.title}</h2>
+          <p>${mode.summary}</p>
+        </div>
+        <ul class="feature-spec-rows">
+          ${rowsHtml}
+        </ul>
+      </div>
+    `;
     stageEl.setAttribute("aria-labelledby", `tab-${currentMode}`);
     if (dirBadgeEl) dirBadgeEl.textContent = mode.dirLabel;
-    if (mode.total === 1) {
-      if (pageLabelEl) pageLabelEl.textContent = "Scroll strip";
-      if (prevBtn) prevBtn.disabled = true;
-      if (nextBtn) nextBtn.disabled = true;
-    } else {
-      if (pageLabelEl) pageLabelEl.textContent = `Page ${currentPage} / ${mode.total}`;
-      if (prevBtn) prevBtn.disabled = currentPage <= 1;
-      if (nextBtn) nextBtn.disabled = currentPage >= mode.total;
-    }
   }
 
   document.querySelectorAll(".mode-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       currentMode = tab.dataset.mode;
-      currentPage = 1;
       document.querySelectorAll(".mode-tab").forEach((t) => {
         const active = t === tab;
         t.classList.toggle("is-active", active);
@@ -397,18 +291,6 @@
       renderReaderStage();
     });
   });
-
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
-      if (currentPage > 1) { currentPage--; renderReaderStage(); }
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
-      const max = READER_MODES[currentMode].total;
-      if (currentPage < max) { currentPage++; renderReaderStage(); }
-    });
-  }
   renderReaderStage();
 
   /* ------------------------------------------------------------------
@@ -417,6 +299,9 @@
   const studioViewport = document.getElementById("studioViewport");
   const studioThemeLabel = document.getElementById("studioThemeLabel");
   const studioLumaLabel = document.getElementById("studioLumaLabel");
+  const studioSurfaceSpec = document.getElementById("studioSurfaceSpec");
+  const studioBrightnessSpec = document.getElementById("studioBrightnessSpec");
+  const studioTintSpec = document.getElementById("studioTintSpec");
   const brightnessRange = document.getElementById("brightnessRange");
   const brightnessValue = document.getElementById("brightnessValue");
   const extraDimRange = document.getElementById("extraDimRange");
@@ -424,6 +309,13 @@
   const dimOverlay = document.getElementById("dimOverlay");
   const tintOverlay = document.getElementById("tintOverlay");
   const studioExcerpt = document.getElementById("studioExcerpt");
+
+  const STUDIO_SURFACE_LABELS = {
+    light: "Light Paper · #FFFFFF",
+    sepia: "Warm Sepia · #F4EAD3",
+    dark: "Dark Slate · #1A2029",
+    amoled: "AMOLED Black · #000000"
+  };
 
   function syncLighting() {
     const b = Number(brightnessRange.value);
@@ -433,6 +325,12 @@
     dimOverlay.style.opacity = String((100 - b) / 100 * 0.78);
     tintOverlay.style.opacity = String(d / 100 * 0.75);
     studioLumaLabel.textContent = `${b}% / ${d}% tint`;
+    if (studioBrightnessSpec) {
+      studioBrightnessSpec.textContent = b === 100 ? "100% hardware window level" : `${b}% dimmed window luminance`;
+    }
+    if (studioTintSpec) {
+      studioTintSpec.textContent = d === 0 ? "Off · neutral white balance" : `${d}% warm amber night filter`;
+    }
   }
 
   document.querySelectorAll("[data-theme]").forEach((btn) => {
@@ -440,6 +338,9 @@
       const t = btn.dataset.theme;
       studioViewport.className = `studio-viewport theme-${t}`;
       studioThemeLabel.textContent = t === "amoled" ? "AMOLED BLACK" : t.toUpperCase();
+      if (studioSurfaceSpec && STUDIO_SURFACE_LABELS[t]) {
+        studioSurfaceSpec.textContent = STUDIO_SURFACE_LABELS[t];
+      }
       document.querySelectorAll("[data-theme]").forEach((b) => {
         const active = b === btn;
         b.classList.toggle("is-active", active);
@@ -469,6 +370,7 @@
       extraDimRange.value = "0";
       studioViewport.className = "studio-viewport theme-light";
       studioThemeLabel.textContent = "LIGHT";
+      if (studioSurfaceSpec) studioSurfaceSpec.textContent = STUDIO_SURFACE_LABELS.light;
       document.querySelectorAll("[data-theme]").forEach((b) => {
         const active = b.dataset.theme === "light";
         b.classList.toggle("is-active", active);

@@ -113,40 +113,46 @@
           </div>
         </div>
 
-        <!-- Live Interactive Proof Plate: Reader Mode Switcher -->
-        <div class="proof-plate" aria-label="Interactive reader mode preview">
+        <!-- Interactive Format & Feature Spec Sheet -->
+        <div class="proof-plate" aria-label="ReadRichards format capabilities and features">
           <div class="plate-reg-tl" aria-hidden="true"></div>
           <div class="plate-reg-tr" aria-hidden="true"></div>
           <div class="plate-reg-bl" aria-hidden="true"></div>
           <div class="plate-reg-br" aria-hidden="true"></div>
 
           <div class="plate-toolbar">
-            <div class="mode-tabs" role="tablist" aria-label="Reader format modes">
+            <div class="mode-tabs" role="tablist" aria-label="Reader format features">
               <button class="mode-tab is-active" role="tab" type="button" id="tab-manga" aria-selected="true" aria-controls="readerStage" data-mode="manga">Manga RTL</button>
               <button class="mode-tab" role="tab" type="button" id="tab-manhwa" aria-selected="false" aria-controls="readerStage" data-mode="manhwa">Manhwa Strip</button>
-              <button class="mode-tab" role="tab" type="button" id="tab-comic" aria-selected="false" aria-controls="readerStage" data-mode="comic">Comic LTR</button>
-              <button class="mode-tab" role="tab" type="button" id="tab-book" aria-selected="false" aria-controls="readerStage" data-mode="book">Book EPUB</button>
+              <button class="mode-tab" role="tab" type="button" id="tab-comic" aria-selected="false" aria-controls="readerStage" data-mode="comic">Comics LTR</button>
+              <button class="mode-tab" role="tab" type="button" id="tab-book" aria-selected="false" aria-controls="readerStage" data-mode="book">Books EPUB</button>
             </div>
-            <span class="mode-dir mono" id="readerDirectionBadge" aria-live="polite">← RTL</span>
+            <span class="mode-dir mono" id="readerDirectionBadge" aria-live="polite">← RTL Paged</span>
           </div>
 
-          <div class="reader-stage" id="readerStage" role="tabpanel" aria-labelledby="tab-manga">
+          <div class="reader-stage feature-stage" id="readerStage" role="tabpanel" aria-labelledby="tab-manga">
             <!-- Rendered by app.js cleanly for instant switching -->
           </div>
 
-          <div class="plate-footer">
-            <div class="page-stepper">
-              <button class="step-btn" id="readerPrevBtn" type="button" aria-label="Previous spread">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-                <span id="prevBtnLabel">Prev</span>
-              </button>
-              <span class="step-readout mono tabular" id="readerPageLabel">Page 1 / 3</span>
-              <button class="step-btn" id="readerNextBtn" type="button" aria-label="Next spread">
-                <span id="nextBtnLabel">Next</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-              </button>
-            </div>
-            <span class="plate-caption">Interactive proof preview</span>
+          <div class="plate-footer feature-footer">
+            <ul class="feature-strip" aria-label="Built-in features across every format">
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                <span>Scroll-preserved Back</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                <span>Collapsible Discover bar</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                <span>Offline .cbz / .epub / .pdf</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                <span>Scoped ambient loops</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -232,26 +238,28 @@
 
               <div class="studio-pane studio-pane-comic">
                 <div class="studio-pane-meta mono">
-                  <span>PAGE 14 · PANEL 03</span>
+                  <span>DISPLAY TELEMETRY</span>
                   <span id="studioLumaLabel">100% / 0% tint</span>
                 </div>
-                <svg class="studio-panel-art" viewBox="0 0 360 210" role="img" aria-label="Geometric observatory comic panel responding to selected theme">
-                  <defs>
-                    <pattern id="studioDots" width="8" height="8" patternUnits="userSpaceOnUse">
-                      <circle cx="4" cy="4" r="1.4" fill="currentColor" opacity="0.22"/>
-                    </pattern>
-                  </defs>
-                  <rect width="360" height="210" class="art-sky"/>
-                  <rect width="360" height="120" fill="url(#studioDots)" class="art-ink"/>
-                  <circle cx="268" cy="64" r="30" class="art-accent"/>
-                  <line x1="0" y1="142" x2="360" y2="142" stroke="currentColor" stroke-width="2" class="art-ink"/>
-                  <polygon points="56,142 132,70 132,142" class="art-ink" opacity="0.9"/>
-                  <rect x="132" y="96" width="54" height="46" class="art-ink"/>
-                  <path d="M132 96a27 27 0 0 1 54 0Z" class="art-ink"/>
-                  <line x1="176" y1="78" x2="226" y2="48" stroke="currentColor" stroke-width="4" stroke-linecap="square" class="art-ink"/>
-                  <rect x="18" y="156" width="324" height="36" class="art-box" stroke="currentColor" stroke-width="1.6"/>
-                  <text x="32" y="179" class="art-caption" font-size="11.5" font-weight="600" letter-spacing="0.06em">OBSERVATION DECK · 04:12 LOCAL TIME</text>
-                </svg>
+                <div class="studio-spec-list">
+                  <div class="studio-spec-row">
+                    <span class="studio-spec-key mono">SURFACE</span>
+                    <strong class="studio-spec-val" id="studioSurfaceSpec">Light Paper · #FFFFFF</strong>
+                  </div>
+                  <div class="studio-spec-row">
+                    <span class="studio-spec-key mono">BRIGHTNESS</span>
+                    <strong class="studio-spec-val" id="studioBrightnessSpec">100% hardware window level</strong>
+                  </div>
+                  <div class="studio-spec-row">
+                    <span class="studio-spec-key mono">NIGHT TINT</span>
+                    <strong class="studio-spec-val" id="studioTintSpec">Off · neutral white balance</strong>
+                  </div>
+                  <div class="studio-spec-row">
+                    <span class="studio-spec-key mono">ZOOM ENGINE</span>
+                    <strong class="studio-spec-val">5× Telephoto sub-sampling HD</strong>
+                  </div>
+                </div>
+                <p class="studio-attribution">Brightness and extra-dim controls persist per device and apply instantly across both paged and long-strip readers.</p>
               </div>
             </div>
           </div>
